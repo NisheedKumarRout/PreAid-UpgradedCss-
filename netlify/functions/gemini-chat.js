@@ -1,6 +1,25 @@
 // Import the multi-AI service
 const path = require('path');
-const { getAIService } = require(path.join(__dirname, '../../api/multi-ai-service.js'));
+
+// Try multiple paths to resolve the module in Netlify environment
+let getAIService;
+try {
+  // First try relative path from functions folder
+  ({ getAIService } = require('../../api/multi-ai-service.js'));
+} catch (e1) {
+  try {
+    // Try absolute path resolution
+    ({ getAIService } = require(path.resolve(__dirname, '../../api/multi-ai-service.js')));
+  } catch (e2) {
+    try {
+      // Try from project root
+      ({ getAIService } = require(path.join(process.cwd(), 'api/multi-ai-service.js')));
+    } catch (e3) {
+      console.error('Failed to load multi-ai-service:', e1.message, e2.message, e3.message);
+      throw new Error('Cannot find multi-ai-service module');
+    }
+  }
+}
 
 exports.handler = async (event, context) => {
   if (event.httpMethod !== 'POST') {

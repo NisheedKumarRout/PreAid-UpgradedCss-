@@ -14,7 +14,7 @@
 
 [[redirects]]
   from = "/api/health-advice"
-  to = "/.netlify/functions/gemini-chat"
+  to = "/.netlify/functions/gemini-chat-standalone"
   status = 200
   force = true
 
