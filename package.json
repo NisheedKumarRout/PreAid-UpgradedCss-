@@ -1,0 +1,16 @@
+{
+  "name": "preaid-health-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered health assistant with user authentication",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "node build-config.js",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "keywords": ["health", "ai", "assistant", "medical", "supabase"],
+  "author": "PreAid Team",
+  "license": "MIT"
+}
